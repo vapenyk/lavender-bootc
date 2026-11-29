@@ -7,8 +7,10 @@ RUN dnf5 -y install \
         pinentry-qt pipewire-alsa pipewire-pulseaudio podman polkit python3 \
         ripgrep rtkit udiskie upower wireplumber xdg-desktop-portal-gtk \
         xdg-terminal-exec xdg-user-dirs xorg-x11-server-Xwayland zsh \
-    && dnf5 -y --repofrompath='terra,https://repos.fyralabs.com/terra$releasever' \
-        --setopt='terra.gpgkey=https://repos.fyralabs.com/terra$releasever/key.asc' \
+    && dnf5 clean all
+
+RUN dnf5 -y --repofrompath='terra,https://repos.fyralabs.com/terra45' \
+        --setopt='terra.gpgkey=https://repos.fyralabs.com/terra45/key.asc' \
         --setopt=terra.gpgcheck=1 --setopt=terra.repo_gpgcheck=1 \
         --setopt='terra.includepkgs=umbriel-nightly,xdg-desktop-portal-umbriel-nightly,luciole-nightly,noctalia-greeter,starship' \
         install umbriel-nightly xdg-desktop-portal-umbriel-nightly luciole-nightly noctalia-greeter starship \
