@@ -6,7 +6,7 @@ A Fedora 45 bootc image for two Intel laptops, based on Universal Blue's `base-m
 
 The [GitHub Actions workflow](https://github.com/vapenyk/lavender-bootc/actions) builds the x86-64 image on pushes to `main` and publishes `ghcr.io/vapenyk/lavender-bootc:45`. You can also run it manually from the Actions tab.
 
-The image is private. Create a [classic GitHub token with `read:packages`](https://github.com/settings/tokens/new?scopes=read:packages) using an account with access to the package. On the machine that will pull the image, run the following and paste the token at the password prompt. The credential stays on that machine.
+Public GHCR packages can be pulled anonymously. If GHCR denies access, the package may still be private even though this repository is public. Create a [classic GitHub token with `read:packages`](https://github.com/settings/tokens/new?scopes=read:packages) using an account with access to the package. On the machine that will pull the image, run the following and paste the token at the password prompt. The credential stays on that machine.
 
 ```sh
 sudo mkdir -p /etc/ostree
@@ -38,7 +38,7 @@ If `lavender-bootc` is already registered in VM Curator, select it in the list o
 vm-curator launch lavender-bootc
 ```
 
-For a new VM, first sign in to GHCR on a Fedora build machine and run `bash build-vm.sh ghcr.io/vapenyk/lavender-bootc:45`. Import the resulting `out/lavender.qcow2` as an existing disk. Sign in to GHCR inside the new guest as well so it can fetch OS updates. Use UEFI with Secure Boot off, 4 CPU cores, 6 GB of RAM, VirtIO for the disk and graphics, and User/SLIRP networking.
+For a new VM, on a Fedora build machine run `bash build-vm.sh ghcr.io/vapenyk/lavender-bootc:45`. Import the resulting `out/lavender.qcow2` as an existing disk. If the package requires authentication, sign in both on the build machine and inside the new guest so it can fetch OS updates. Use UEFI with Secure Boot off, 4 CPU cores, 6 GB of RAM, VirtIO for the disk and graphics, and User/SLIRP networking.
 
 Select **Umbriel** at the login screen. If you built the disk with this repository's script, sign in as `lavender` with the password in `out/vm-password`. On the desktop, **Super+Enter** opens Kitty. Run `luciole` to open the file manager. The first Flatpak download can take a few minutes.
 
@@ -48,7 +48,7 @@ The image includes an Arch `base-devel`-style toolchain with GCC, GNU Make, Auto
 
 Homebrew uses [Universal Blue's bootc integration](https://github.com/ublue-os/brew). On the first boot into this image, `brew-setup.service` extracts Homebrew to `/home/linuxbrew/.linuxbrew` for the primary account (UID and GID 1000). Open a new terminal after setup finishes. Fedora's shell startup loads the upstream Homebrew profile for interactive Bash and Zsh, with system executables first in `PATH`. Use `brew install`, `brew update`, and `brew upgrade` as that account, without `sudo`. The Homebrew prefix persists across OS updates.
 
-Starship, fzf key bindings, and mise shell activation are optional shell customizations. To use mise runtimes before adding shell activation to your own dotfiles, run commands through `mise exec`.
+The system adds [mise shims](https://mise.jdx.dev/dev-tools/shims.html) to the session PATH through `environment.d` and makes the same setting available to login shells. After installing a runtime with mise, its commands are available to terminals and desktop apps, including Zed. Starship prompt setup, fzf key bindings, and full mise shell hooks are optional and can be enabled in your own dotfiles.
 
 ## Build the image
 

@@ -34,8 +34,10 @@ TOML
 image=${1:-localhost/lavender-bootc:45}
 if [[ $image == localhost/lavender-bootc:45 ]]; then
     sudo podman build --pull=always -t "$image" .
-else
+elif [[ -f /etc/ostree/auth.json ]]; then
     sudo podman pull --authfile /etc/ostree/auth.json -- "$image"
+else
+    sudo podman pull -- "$image"
 fi
 sudo podman run --rm --privileged --security-opt label=disable \
     -v /var/lib/containers/storage:/var/lib/containers/storage \
