@@ -27,7 +27,7 @@ RUN set -eux; \
     systemctl --global enable noctalia.service; \
     systemctl disable getty@tty1.service; \
     systemctl disable rpm-ostreed-automatic.timer; \
-    systemctl enable greetd.service bluetooth.service lavender-flatpak-preinstall.service; \
+    systemctl enable greetd.service bluetooth.service lavender-flatpak-preinstall.timer; \
     systemctl set-default graphical.target; \
     ostree container commit; \
     bootc container lint
