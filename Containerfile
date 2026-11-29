@@ -19,6 +19,7 @@ COPY system/ /
 RUN set -eux; \
     command -v start-umbriel noctalia luciole noctalia-greeter-session; \
     getent passwd greetd; \
+    grep -Eq "^d /var/lib/noctalia-greeter 0750 greetd greetd " /usr/lib/tmpfiles.d/noctalia-greeter.conf; \
     test -f /usr/share/wayland-sessions/umbriel.desktop; \
     test -f /usr/lib/systemd/user/umbriel-session.target; \
     sed 's/^#\s*\(WantedBy=umbriel-session.target\)$/\1/' \
