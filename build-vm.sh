@@ -24,7 +24,9 @@ shell = "/usr/bin/zsh"
 password = "$password_hash"
 groups = ["wheel"]
 
-[[customizations.filesystem]]
+[[customizations.disk.partitions]]
+type = "plain"
+fs_type = "ext4"
 mountpoint = "/"
 minsize = "20 GiB"
 TOML
