@@ -5,6 +5,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 # Keep the VM password and the disk it unlocks out of Git.
 umask 077
 mkdir -p out
+if [[ -e out/lavender.qcow2 ]]; then
+    printf 'Move the existing out/lavender.qcow2 before building another disk.\n' >&2
+    exit 1
+fi
 work=$(mktemp -d "$PWD/out/build.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 
@@ -34,5 +38,5 @@ sudo podman run --rm --privileged --security-opt label=disable \
     quay.io/centos-bootc/bootc-image-builder@sha256:851523884a476a8131415c07084bd73d8d7d9ed084e3d3faf210feda59b64332 \
     build --type qcow2 --rootfs ext4 --chown "$(id -u):$(id -g)" "$image"
 chmod 600 "$work/qcow2/disk.qcow2"
-mv -- "$work/qcow2/disk.qcow2" out/lavender.qcow2
+ln -- "$work/qcow2/disk.qcow2" out/lavender.qcow2
 printf 'Disk: %s\nPassword: %s\n' "$PWD/out/lavender.qcow2" "$PWD/out/vm-password"

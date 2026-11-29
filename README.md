@@ -18,7 +18,7 @@
 podman build --pull=always -t localhost/lavender-bootc:45 .
 ```
 
-Для VM на Fedora с rootful Podman запусти `bash build-vm.sh`. Скрипт соберёт OCI и преобразует его в QCOW2 через bootc-image-builder. На NixOS можно выполнить этот шаг внутри обычной Fedora VM. Требуется место для контейнеров и как минимум 20 ГиБ свободного места для сборки диска.
+Для VM на Fedora с rootful Podman запусти `bash build-vm.sh`. Скрипт соберёт OCI и преобразует его в QCOW2 через bootc-image-builder. На NixOS можно выполнить этот шаг внутри обычной Fedora VM. Требуется место для контейнеров и как минимум 20 ГиБ свободного места для сборки диска. Чтобы собрать новый диск, сначала останови VM и перемести старый QCOW2.
 
 ## Диагностика
 
