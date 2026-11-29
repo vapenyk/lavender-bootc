@@ -25,15 +25,13 @@ minsize = "20 GiB"
 TOML
 
 image=localhost/lavender-bootc:45
-mkdir "$work/qcow2"
 sudo podman build --pull=always -t "$image" .
 sudo podman run --rm --privileged --security-opt label=disable \
     -v /var/lib/containers/storage:/var/lib/containers/storage \
     -v "$work/config.toml:/config.toml:ro" \
     -v "$work:/output" \
-    quay.io/centos-bootc/bootc-image-builder:latest \
-    --type qcow2 --rootfs ext4 --local "$image"
-sudo chown -- "$(id -u):$(id -g)" "$work/qcow2" "$work/qcow2/disk.qcow2"
+    quay.io/centos-bootc/bootc-image-builder@sha256:851523884a476a8131415c07084bd73d8d7d9ed084e3d3faf210feda59b64332 \
+    build --type qcow2 --rootfs ext4 --chown "$(id -u):$(id -g)" "$image"
 chmod 600 "$work/qcow2/disk.qcow2"
 mv -- "$work/qcow2/disk.qcow2" out/lavender.qcow2
 printf 'Disk: %s\nPassword: %s\n' "$PWD/out/lavender.qcow2" "$PWD/out/vm-password"
