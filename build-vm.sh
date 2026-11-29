@@ -31,8 +31,12 @@ mountpoint = "/"
 minsize = "20 GiB"
 TOML
 
-image=localhost/lavender-bootc:45
-sudo podman build --pull=always -t "$image" .
+image=${1:-localhost/lavender-bootc:45}
+if [[ $image == localhost/lavender-bootc:45 ]]; then
+    sudo podman build --pull=always -t "$image" .
+else
+    sudo podman pull --authfile /etc/ostree/auth.json -- "$image"
+fi
 sudo podman run --rm --privileged --security-opt label=disable \
     -v /var/lib/containers/storage:/var/lib/containers/storage \
     -v "$work/config.toml:/config.toml:ro" \
