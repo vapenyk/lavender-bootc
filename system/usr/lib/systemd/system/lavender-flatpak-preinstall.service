@@ -1,0 +1,12 @@
+[Unit]
+Description=Install the default Flatpak applications
+Wants=network-online.target
+After=network-online.target flatpak-add-fedora-repos.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+ExecStart=/usr/bin/flatpak preinstall --system --noninteractive
+
+[Install]
+WantedBy=multi-user.target
