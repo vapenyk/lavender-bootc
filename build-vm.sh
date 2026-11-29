@@ -16,6 +16,7 @@ password_hash=$(openssl passwd -6 -stdin < out/vm-password)
 cat > "$work/config.toml" <<TOML
 [[customizations.user]]
 name = "lavender"
+shell = "/usr/bin/zsh"
 password = "$password_hash"
 groups = ["wheel"]
 
