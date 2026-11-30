@@ -24,12 +24,27 @@ RUN dnf5 -y install \
         libtool m4 make patch pkgconf-pkg-config sed texinfo which \
     && dnf5 clean all
 
+RUN curl --fail --show-error --silent --location --retry 3 \
+        https://github.com/mroboff/vm-curator/releases/download/v1.5.0/vm-curator-1.5.0-1.x86_64.rpm \
+        --output /tmp/vm-curator.rpm \
+    && echo '7f8a13c8f6811e94781a34778a91ba510f00dba547fb40da29ae42e1d6a4f8e7  /tmp/vm-curator.rpm' | sha256sum --check \
+    && dnf5 -y install /tmp/vm-curator.rpm \
+        docker-cli docker-compose moby-engine \
+        edk2-ovmf passt swtpm virt-viewer \
+        fuse-libs libxcrypt-compat pam_oo7 \
+    && rm /tmp/vm-curator.rpm \
+    && dnf5 clean all
+
 COPY --from=brew /system_files/ /
 COPY system/ /
 
 RUN set -eux; \
     type start-umbriel noctalia luciole noctalia-greeter-session; \
     type gcc g++ make pkg-config zed podman fzf starship mise; \
+    vm-curator --version; \
+    qemu-system-x86_64 -display help | grep -Fx gtk; \
+    docker compose version; \
+    printf '\nfor lavender_rc in /etc/zshrc.d/*.zsh(N); do source "$lavender_rc"; done\nunset lavender_rc\n' >> /etc/zshrc; \
     test -s /usr/share/homebrew.tar.zst; \
     getent passwd greetd; \
     grep -Eq "^d /var/lib/noctalia-greeter 0750 greetd greetd " /usr/lib/tmpfiles.d/noctalia-greeter.conf; \
@@ -38,10 +53,10 @@ RUN set -eux; \
     sed 's/^#\s*\(WantedBy=umbriel-session.target\)$/\1/' \
         /usr/share/noctalia/assets/noctalia.service > /usr/lib/systemd/user/noctalia.service; \
     grep -Fx 'WantedBy=umbriel-session.target' /usr/lib/systemd/user/noctalia.service; \
-    systemctl --global enable noctalia.service; \
+    systemctl --global enable noctalia.service udiskie.service; \
     systemctl disable getty@tty1.service; \
     systemctl disable rpm-ostreed-automatic.timer; \
-    systemctl enable greetd.service bluetooth.service brew-setup.service lavender-flatpak-preinstall.timer; \
+    systemctl enable greetd.service bluetooth.service brew-setup.service docker.socket lavender-flatpak-preinstall.timer; \
     systemctl set-default graphical.target; \
     ostree container commit; \
     bootc container lint

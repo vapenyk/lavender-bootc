@@ -1,0 +1,10 @@
+[Unit]
+Description=Removable drive automounting
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/udiskie
+
+[Install]
+WantedBy=umbriel-session.target
