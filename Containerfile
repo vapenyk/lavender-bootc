@@ -1,4 +1,4 @@
-FROM ghcr.io/ublue-os/brew@sha256:9c51c948d48de69b0fadfb3d97dc1a7eaa91a4e5a2af7b2b6626fdd8fca362b1 AS brew
+FROM ghcr.io/ublue-os/brew:latest AS brew
 FROM ghcr.io/ublue-os/base-main:45
 
 RUN dnf5 -y install \
@@ -64,7 +64,8 @@ RUN set -eux; \
     systemctl --global enable noctalia.service udiskie.service; \
     systemctl disable getty@tty1.service; \
     systemctl disable rpm-ostreed-automatic.timer; \
-    systemctl enable greetd.service bluetooth.service brew-setup.service docker.socket lavender-flatpak-preinstall.timer; \
+    systemctl enable greetd.service bluetooth.service brew-setup.service docker.socket \
+        bootc-fetch-apply-updates.timer lavender-flatpak-preinstall.timer; \
     systemctl set-default graphical.target; \
     ostree container commit; \
     bootc container lint

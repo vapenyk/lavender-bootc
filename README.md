@@ -23,7 +23,7 @@ sudo bootc switch ghcr.io/vapenyk/lavender-bootc:45
 sudo reboot
 ```
 
-Use `sudo bootc status` after reboot to confirm the running image. For later releases on the same tag, use `sudo bootc upgrade` and reboot. To undo an OS update, select the previous deployment in the boot menu or run `sudo bootc rollback` and reboot.
+Use `sudo bootc status` after reboot to confirm the running image. The bootc timer downloads and stages OS updates in the background for the next reboot. Run `sudo bootc upgrade` to check and stage an update immediately. To undo an OS update, select the previous deployment in the boot menu or run `sudo bootc rollback` and reboot.
 
 ## Install on a physical PC
 
@@ -48,7 +48,7 @@ Select **Umbriel** at the login screen. If you built the disk with this reposito
 
 The image includes an Arch `base-devel`-style toolchain with GCC, GNU Make, Autotools, pkg-config, patch, and the supporting utilities for building from source. Zed ships as an RPM and can be opened from the launcher or with `zed`. Starship, fzf, and mise are on the standard executable path. The image also includes `libfuse.so.2` for older AppImages and `libcrypt.so.1` for binaries that depend on it.
 
-Homebrew uses [Universal Blue's bootc integration](https://github.com/ublue-os/brew). On the first boot into this image, `brew-setup.service` extracts Homebrew to `/home/linuxbrew/.linuxbrew` for the primary account (UID and GID 1000). Open a new terminal after setup finishes. Fedora's shell startup loads the upstream Homebrew profile for interactive Bash and Zsh, with system executables first in `PATH`. Use `brew install`, `brew update`, and `brew upgrade` as that account, without `sudo`. The Homebrew prefix persists across OS updates.
+Homebrew uses [Universal Blue's bootc integration](https://github.com/ublue-os/brew) from `ghcr.io/ublue-os/brew:latest`. On the first boot into this image, `brew-setup.service` extracts Homebrew to `/home/linuxbrew/.linuxbrew` for the primary account (UID and GID 1000). Open a new terminal after setup finishes. Fedora's shell startup loads the upstream Homebrew profile for interactive Bash and Zsh, with system executables first in `PATH`. Use `brew install`, `brew update`, and `brew upgrade` as that account, without `sudo`. The Homebrew prefix persists across OS updates.
 
 The system adds [mise shims](https://mise.jdx.dev/dev-tools/shims.html) to the session PATH through `environment.d` and makes the same setting available to login shells. After installing a runtime with mise, its commands are available to terminals and desktop apps, including Zed. Interactive Zsh loads Starship, fzf key bindings (including Ctrl+R), and mise shell hooks from `/etc/zshrc.d/`. Personal Zsh settings load afterward from `~/.zshrc`. If your dotfiles already initialize fzf or Starship, you can remove those duplicate lines from your personal configuration.
 
@@ -99,6 +99,7 @@ sudo journalctl -b -u greetd
 journalctl --user -b -u umbriel -u noctalia
 sudo journalctl -b -u lavender-flatpak-preinstall
 sudo journalctl -b -u brew-setup
+sudo journalctl -b -u bootc-fetch-apply-updates.service
 sudo bootc status
 ```
 
