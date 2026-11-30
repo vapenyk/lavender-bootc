@@ -31,7 +31,7 @@ RUN curl --fail --show-error --silent --location --retry 3 \
     && dnf5 -y install /tmp/vm-curator.rpm \
         docker-cli docker-compose moby-engine \
         edk2-ovmf passt swtpm virt-viewer \
-        fuse-libs libxcrypt-compat pam_oo7 \
+        dbus-daemon fuse-libs libxcrypt-compat pam_oo7 \
     && rm /tmp/vm-curator.rpm \
     && dnf5 clean all
 
@@ -44,6 +44,7 @@ RUN set -eux; \
     vm-curator --version; \
     qemu-system-x86_64 -display help | grep -Fx gtk; \
     docker compose version; \
+    dbus-run-session -- /usr/bin/true; \
     printf '\nfor lavender_rc in /etc/zshrc.d/*.zsh(N); do source "$lavender_rc"; done\nunset lavender_rc\n' >> /etc/zshrc; \
     test -s /usr/share/homebrew.tar.zst; \
     getent passwd greetd; \
