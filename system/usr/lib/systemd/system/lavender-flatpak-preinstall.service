@@ -2,8 +2,12 @@
 Description=Install the default Flatpak applications
 Wants=network-online.target
 After=network-online.target flatpak-add-fedora-repos.service
+StartLimitIntervalSec=infinity
+StartLimitBurst=3
 
 [Service]
 Type=oneshot
+Restart=on-failure
+RestartSec=30s
 ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ExecStart=/usr/bin/dbus-run-session -- /usr/bin/flatpak preinstall --system --noninteractive

@@ -18,7 +18,8 @@ jobs:
     runs-on: ubuntu-26.04
     if: github.ref == 'refs/heads/main'
     env:
-      IMAGE: ghcr.io/vapenyk/lavender-bootc:45
+      IMAGE: ghcr.io/vapenyk/lavender-bootc
+      BUILD_TAG: 45-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -31,11 +32,12 @@ jobs:
           podman build --pull=always \
             --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            --tag "$IMAGE" .
+            --tag "$IMAGE:$BUILD_TAG" .
 
       - name: Publish to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GHCR_TOKEN" | podman login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          podman push "$IMAGE"
+          podman push "$IMAGE:$BUILD_TAG"
+          podman push "$IMAGE:$BUILD_TAG" "docker://$IMAGE:45"

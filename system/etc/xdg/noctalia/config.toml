@@ -1,0 +1,102 @@
+# Shared Noctalia defaults. GUI overrides live in ~/.local/state/noctalia/.
+[bar.default]
+position = "top"
+margin_ends = 0
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+concave_edge_corners = false
+start = ["control-center", "workspaces"]
+center = ["clock", "weather"]
+end = [
+    "tray",
+    "notifications",
+    "network",
+    "bluetooth",
+    "volume",
+    "battery",
+    "keyboard_layout",
+    "session",
+]
+
+[widget.clock]
+format = "{:%-d %A %-I:%M %p}"
+
+[widget.weather]
+show_condition = false
+show_temperature = false
+
+[widget.workspaces]
+hide_when_empty = true
+
+[widget.network]
+show_label = false
+
+[widget.bluetooth]
+show_label = false
+
+[widget.volume]
+show_label = false
+
+[shell]
+font_family = "Iosevka Nerd Font"
+polkit_agent = true
+
+[shell.panel]
+launcher_placement = "floating"
+launcher_position = "center"
+clipboard_placement = "attached"
+clipboard_position = "auto"
+control_center_placement = "attached"
+control_center_position = "auto"
+session_placement = "attached"
+session_position = "auto"
+wallpaper_placement = "floating"
+wallpaper_position = "center"
+polkit_placement = "floating"
+polkit_position = "center"
+open_near_click_launcher = false
+open_near_click_clipboard = true
+open_near_click_control_center = true
+open_near_click_session = true
+open_near_click_wallpaper = false
+
+[shell.launcher]
+default_view = "all"
+
+[shell.screenshot]
+annotate = true
+
+[lockscreen]
+enabled = true
+transition = []
+
+[idle]
+behavior_order = ["lock", "screen-off"]
+pre_action_fade_seconds = 0.0
+
+[idle.behavior.lock]
+enabled = true
+action = "lock"
+timeout = 600
+
+[idle.behavior.screen-off]
+enabled = true
+action = "screen_off"
+timeout = 660
+
+[location]
+auto_locate = true
+
+[weather]
+enabled = true
+
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["umbriel", "luciole"]

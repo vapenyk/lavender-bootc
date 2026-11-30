@@ -1,10 +1,12 @@
 # Lavender bootc
 
-A Fedora 45 bootc image for x86-64 PCs, based on Universal Blue's `base-main:45`. It ships Umbriel, Noctalia, Noctalia Greeter, Luciole, Kitty, and Zsh. The default Flathub apps download in the background after boot. Apply your dotfiles manually after signing in.
+A Fedora 45 bootc image for x86-64 PCs, based on Universal Blue's `base-main:45`. It ships Umbriel, Noctalia, Noctalia Greeter, Luciole, Kitty, and Zsh. The default Flathub apps download in the background after boot. Umbriel and Noctalia have system defaults under `/etc/xdg`. Apply your own dotfiles manually after signing in to give them precedence.
 
 ## Install or update from GHCR
 
 The [GitHub Actions workflow](https://github.com/vapenyk/lavender-bootc/actions) builds the x86-64 image on pushes to `main` and publishes `ghcr.io/vapenyk/lavender-bootc:45`. You can also run it manually from the Actions tab.
+
+Every published build also has its own `45-<run-id>-<attempt>` tag. Find the exact tag in the workflow's publish log and use it with `bootc switch` to boot that build.
 
 Public GHCR packages can be pulled anonymously. If GHCR denies access, the package may still be private even though this repository is public. Create a [classic GitHub token with `read:packages`](https://github.com/settings/tokens/new?scopes=read:packages) using an account with access to the package. On the machine that will pull the image, run the following and paste the token at the password prompt. The credential stays on that machine.
 
@@ -100,6 +102,13 @@ sudo journalctl -b -u brew-setup
 sudo bootc status
 ```
 
-If the Flatpak download failed, restore network access and run `sudo systemctl restart lavender-flatpak-preinstall.service`. You can change system packages in [Containerfile](Containerfile) and the default app list in [lavender.preinstall](system/usr/share/flatpak/preinstall.d/lavender.preinstall).
+Flatpak preinstallation retries twice at 30-second intervals after a failure. If it exhausts its attempts, restore network access and run these commands.
+
+```sh
+sudo systemctl reset-failed lavender-flatpak-preinstall.service
+sudo systemctl restart lavender-flatpak-preinstall.service
+```
+
+You can change system packages in [Containerfile](Containerfile) and the default app list in [lavender.preinstall](system/usr/share/flatpak/preinstall.d/lavender.preinstall).
 
 Umbriel and Luciole use Terra nightly builds.

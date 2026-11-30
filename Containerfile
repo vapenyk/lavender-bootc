@@ -46,6 +46,8 @@ RUN set -eux; \
     qemu-system-x86_64 -display help | grep -Fx gtk; \
     docker compose version; \
     dbus-run-session -- /usr/bin/true; \
+    umbriel config validate -c /etc/xdg/umbriel/config.toml; \
+    noctalia config validate /etc/xdg/noctalia/config.toml; \
     for family in 'Iosevka Nerd Font' 'JetBrainsMono Nerd Font' 'FiraCode Nerd Font'; do \
         test "$(fc-match -f '%{family}' "$family" | cut -d, -f1)" = "$family"; \
     done; \

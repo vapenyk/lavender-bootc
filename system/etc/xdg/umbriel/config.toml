@@ -1,0 +1,282 @@
+# Shared Umbriel defaults for both laptops.
+# Keybindings adapted from the pinned Umbriel example.
+# Noctalia starts through the systemd user service.
+
+[include.optional]
+files = ["outputs.toml", "noctalia.toml"]
+
+[general]
+show_cheatsheet = false
+xwayland_native_resolution = true
+
+[layout]
+mode = "dwindle"
+
+[layout.dwindle]
+preserve_split = true
+
+[input.keyboard]
+layout = "us,ru,ua"
+options = "grp:caps_toggle"
+
+[input.touchpad]
+tap = true
+
+[input.cursor]
+theme = "Adwaita"
+size = 32
+
+[keybinds]
+
+# Applications and session
+"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+Return" = { action = "spawn xdg-terminal-exec", repeat = false }
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Mod+Period" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Shift+C" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Escape" = "session-quit"
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# Media, volume and brightness keys from any input device, routed through the
+# Noctalia shell so its OSDs show. Safe while the session is locked.
+# https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Focus and movement
+"Mod+Left" = "window-focus-left"
+"Mod+Down" = "window-focus-down"
+"Mod+Up" = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+F1" = "window-focus-next"
+"Mod+Shift+Left" = "window-move-left"
+"Mod+Shift+Down" = "window-move-down"
+"Mod+Shift+Up" = "window-move-up"
+"Mod+Shift+Right" = "window-move-right"
+
+# Window state and layout
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.02"
+"Mod+Equal" = "window-modify-primary-extent +0.02"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.02"
+"Mod+Alt+Comma" = "window-consume-left"
+"Mod+Alt+Period" = "window-consume-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+"Mod+Alt+T" = { action = "layout-toggle-split", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Workspaces
+# Move the whole workspace, retaining its name, layout, and windows.
+# "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next"
+# "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous"
+# "Mod+Ctrl+W" = "workspace-move-to-output current WEB --output DP-1"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
+
+# Window rules ported from Hyprland.
+
+# Package hub and utilities.
+[[window_rule]]
+match.app_id = '^org\.pkg\.hub$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1100, height = 650 }
+
+# Tile browser windows. YouTube and Zoom web apps have separate app IDs.
+[[window_rule]]
+match.app_id = '^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)$'
+default_floating = false
+
+# Luciole's main window and portal file chooser have separate app IDs.
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.luciole$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
+# Floating viewers and file dialogs.
+[[window_rule]]
+match.app_id = '^(org\.gnome\.Papers|imv|mpv|xdg-desktop-portal-gtk|dev\.noctalia\.luciole-chooser)$'
+attach_to_parent = false
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
+[[window_rule]]
+match.app_id = '^(sublime_text|DesktopEditors)$'
+match.title = '^(Open.*Files?|Open [Ff]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to (open|save).*|[Cc]hoose.*)'
+attach_to_parent = false
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
+[[window_rule]]
+match.app_id = '^org\.inkscape\.Inkscape$'
+match.title = '^Select file to (import|open|save to|save a copy to)$'
+attach_to_parent = false
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
+# Picture-in-picture.
+[[window_rule]]
+match.title = '^Picture.?in.?[Pp]icture$'
+default_floating = true
+default_pinned = true
+default_floating_size_px = { width = 600, height = 338 }
+default_position = { x = 40, y = 48, anchor = "top_right" }
+border_width = 0
+outer_border_width = 0
+
+[[window_rule]]
+match.app_id = '^((google-)?[cC]hrom(e|ium)|[bB]rave-browser|[mM]icrosoft-edge|Vivaldi-stable|helium)$'
+match.title = '^Meet - .+'
+default_floating = true
+default_pinned = true
+default_floating_size_px = { width = 600, height = 338 }
+default_position = { x = 40, y = 40, anchor = "bottom_right" }
+border_width = 0
+outer_border_width = 0
+
+[[window_rule]]
+match.app_id = '^[pP]ea[zZ]ip$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1000, height = 650 }
+
+[[window_rule]]
+match.app_id = '^org\.telegram\.desktop$'
+focus_on_activate = false
+
+# Password manager windows and the Bitwarden extension popout.
+[[window_rule]]
+match.app_id = '^(1[pP]assword|com\.onepassword\.OnePassword|[bB]itwarden)$'
+block_capture = true
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 875, height = 600 }
+
+[[window_rule]]
+match.app_id = 'nngceckbapebfimnlniiiahkandclblb'
+block_capture = true
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# Steam and Battle.net.
+[[window_rule]]
+match.app_id = '^steam$'
+default_floating = true
+
+[[window_rule]]
+match.app_id = '^steam$'
+match.title = '^Steam$'
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1100, height = 700 }
+
+[[window_rule]]
+match.app_id = '^steam$'
+match.title = '^Friends List$'
+default_floating_size_px = { width = 460, height = 800 }
+
+[[window_rule]]
+match.app_id = '^steam_app_battlenet$'
+match.title = '^Battle\.net$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1280, height = 800 }
+
+[[window_rule]]
+match.app_id = '^steam_app_battlenet$'
+match.title = '^Battle\.net Setup$'
+title_bar = "off"
+border_width = 0
+outer_border_width = 0
+corner_radius = 0
+blur = false
+shadow = false
+
+# DaVinci Resolve.
+[[window_rule]]
+match.app_id = '[Rr]esolve'
+default_floating = true
+
+[[window_rule]]
+match.app_id = '[Rr]esolve'
+match.title = '^DaVinci Resolve( Studio)? - .+$'
+default_fullscreen = true
+
+# LocalSend, share dialog, and Satty.
+[[window_rule]]
+match.app_id = '^Share$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+
+[[window_rule]]
+match.app_id = '^(org\.localsend\.)?localsend(_app)?$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1100, height = 700 }
+
+[[window_rule]]
+match.app_id = '^com\.gabm\.satty$'
+default_floating = true
+default_position = { x = 0, y = 0, anchor = "center" }
+default_floating_size_px = { width = 1100, height = 700 }
+
+# Game streaming and emulation.
+[[window_rule]]
+match.app_id = [
+    '^com\.moonlight_stream\.Moonlight$',
+    '^com\.libretro\.RetroArch$',
+]
+default_fullscreen = true
+
+[[layer_rule]]
+match.namespace = '^vicinae$'
+blur = true
+blur_ignore_alpha = 0.0
