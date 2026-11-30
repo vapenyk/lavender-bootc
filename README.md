@@ -50,6 +50,14 @@ Homebrew uses [Universal Blue's bootc integration](https://github.com/ublue-os/b
 
 The system adds [mise shims](https://mise.jdx.dev/dev-tools/shims.html) to the session PATH through `environment.d` and makes the same setting available to login shells. After installing a runtime with mise, its commands are available to terminals and desktop apps, including Zed. Interactive Zsh loads Starship, fzf key bindings (including Ctrl+R), and mise shell hooks from `/etc/zshrc.d/`. Personal Zsh settings load afterward from `~/.zshrc`. If your dotfiles already initialize fzf or Starship, you can remove those duplicate lines from your personal configuration.
 
+Iosevka Nerd Font, JetBrainsMono Nerd Font, and FiraCode Nerd Font are installed system-wide.
+
+Kitty starts Zsh by default, and newly created accounts use Zsh as their login shell. To switch an existing account created under Fedora to Zsh for all logins, run the following as that account and sign out and back in.
+
+```sh
+sudo usermod --shell /usr/bin/zsh "$(id -un)"
+```
+
 ## Virtual machines and containers
 
 Run `vm-curator` as your normal user to manage QEMU VMs. The image includes graphical QEMU, UEFI firmware, swtpm, passt, and a SPICE viewer. Enable CPU virtualization in your PC's firmware if `/dev/kvm` is missing. [VM Curator documentation](https://github.com/mroboff/vm-curator/tree/v1.5.0#dependencies)

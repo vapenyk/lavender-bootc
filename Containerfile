@@ -13,8 +13,9 @@ RUN dnf5 -y install \
 RUN dnf5 -y --repofrompath='terra,https://repos.fyralabs.com/terra45' \
         --setopt='terra.gpgkey=https://repos.fyralabs.com/terra45/key.asc' \
         --setopt=terra.gpgcheck=1 --setopt=terra.repo_gpgcheck=1 \
-        --setopt='terra.includepkgs=umbriel-nightly,xdg-desktop-portal-umbriel-nightly,luciole-nightly,noctalia-greeter,mise,starship,zed,zed-cli,zed-cli-compat-zfs' \
+        --setopt='terra.includepkgs=umbriel-nightly,xdg-desktop-portal-umbriel-nightly,luciole-nightly,noctalia-greeter,mise,starship,zed,zed-cli,zed-cli-compat-zfs,iosevka-nerd-fonts,jetbrainsmono-nerd-fonts,firacode-nerd-fonts' \
         install umbriel-nightly xdg-desktop-portal-umbriel-nightly luciole-nightly noctalia-greeter mise starship zed \
+            iosevka-nerd-fonts jetbrainsmono-nerd-fonts firacode-nerd-fonts \
     && dnf5 clean all
 
 # Build tools for source packages, equivalent to Arch's base-devel.
@@ -45,6 +46,10 @@ RUN set -eux; \
     qemu-system-x86_64 -display help | grep -Fx gtk; \
     docker compose version; \
     dbus-run-session -- /usr/bin/true; \
+    for family in 'Iosevka Nerd Font' 'JetBrainsMono Nerd Font' 'FiraCode Nerd Font'; do \
+        test "$(fc-match -f '%{family}' "$family" | cut -d, -f1)" = "$family"; \
+    done; \
+    useradd -D --shell /usr/bin/zsh; \
     printf '\nfor lavender_rc in /etc/zshrc.d/*.zsh(N); do source "$lavender_rc"; done\nunset lavender_rc\n' >> /etc/zshrc; \
     test -s /usr/share/homebrew.tar.zst; \
     getent passwd greetd; \
