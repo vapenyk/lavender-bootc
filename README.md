@@ -27,6 +27,20 @@ Use `sudo bootc status` after reboot to confirm the running image. The bootc tim
 
 ## Install on a physical PC
 
+### Build and use the Lavender installer ISO
+
+On an x86-64 Linux host with `sudo` and Podman, run the command below. The script downloads the published image, builds an Anaconda installer around it, and writes `out/lavender.iso`. Allow several tens of GiB for container layers and temporary files. Move an existing ISO before rebuilding.
+
+```sh
+bash build-iso.sh
+```
+
+To embed a local build of this checkout instead, run `bash build-iso.sh localhost/lavender-bootc:45`.
+
+Write the ISO to a USB drive and boot it in UEFI mode. In Anaconda, select the target disk and create your account. The ISO carries the OS image for offline installation. After installation, Lavender tracks `ghcr.io/vapenyk/lavender-bootc:45` for updates and downloads the default Flatpak apps when networking is available. [Image Builder ISO documentation](https://osbuild.org/docs/developer-guide/projects/image-builder/advanced/bootc/isos/)
+
+### Switch from an existing Fedora Atomic installation
+
 1. Back up your files and boot the [Fedora 45 Sway Atomic installer](https://fedoraproject.org/atomic-desktops/) from USB in UEFI mode. For an initial test, use a spare drive and verify the installer's selected target before confirming partition changes. Use Secure Boot off for this first hardware test unless you have enrolled the Universal Blue signing key.
 2. Install Fedora Atomic, create your primary user, and boot the installed system. The Homebrew setup expects the primary user to have UID and GID 1000, which you can check with `id`.
 3. Connect to the internet and run the `bootc switch` steps above. After reboot, choose **Umbriel** in Noctalia Greeter and sign in with the account you created.
